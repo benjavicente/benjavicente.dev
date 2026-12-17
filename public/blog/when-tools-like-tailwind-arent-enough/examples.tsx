@@ -1,7 +1,7 @@
 "use client";
 import * as Card from "./card";
 
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 
 function useMediaQuery(query: string, serverValue = false): boolean {
 	return useSyncExternalStore(

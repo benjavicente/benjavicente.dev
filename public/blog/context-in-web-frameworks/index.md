@@ -25,7 +25,7 @@ github.on("push", (ctx) => ...)
 
 Developing each one separately was easy, with even great TypeScript support!
 But when the time came to integrate them, it felt like a mess.
-And annoyingly, the problem lied in the assumption of how each component is called and how the context is passed.
+And annoyingly, the problem lay in the assumption of how each component is called and how the context is passed.
 
 ```ts
 api.on("POST", "/telegram", (ctx) => {
@@ -49,15 +49,15 @@ api.on("POST", "/github", (ctx) => {
 ```
 
 The 3 libraries, that map an input to a handler, differ in how they create and integrate the context to the handler! Even though they share similar router APIs or patterns.
-I ended building my own GitHub webhook utility, and programming hacky workaround for connecting the Telegram bot to the API.
+I ended up building my own GitHub webhook utility, and programming a hacky workaround for connecting the Telegram bot to the API.
 
 This led me to explore standards or patterns for passing context in web frameworks.
-It's common to heard patterns from object oriented programming, the intricacies of functional programming, or principles in software development.
+It's common to hear patterns from object oriented programming, the intricacies of functional programming, or principles in software development.
 **But what about patterns for passing “context” around?**
 
-Passing information around in a application is a basic common need in software development, an it surprises me that nowhere I have seen different patterns categorized or explored in my (little) years of software development.
+Passing information around in an application is a basic common need in software development, and it surprises me that nowhere I have seen different patterns categorized or explored in my (little) years of software development.
 
-Here a write my thoughts and findings of weeks of research and exploration of different web frameworks, trying to categorize, explain, and show some notorious advantages and disadvantages.
+Here I write my thoughts and findings of weeks of research and exploration of different web frameworks, trying to categorize, explain, and show some notable advantages and disadvantages.
 
 Note that I'm not an expert: I learned programming 5 years ago, and haven't started working professionally yet.
 Don't expect me to mention your favorite framework back in the day, or a non popular language.
@@ -68,16 +68,16 @@ This post isn't as ordered as it could be, and I will leave it as is, because, i
 
 ## What is a context?
 
-Context can be interpreted as information in witch something exists or occurs.
+Context can be interpreted as information in which something exists or occurs.
 It can be information about a request, shared state, or the general concept of information that is shared between components. Information can be
-implicit or explicit, derived from other information or be on it's own.
+implicit or explicit, derived from other information or be on its own.
 
 For example, when reserving a sports court, one will have the date and time, the facilities will have the available courts, and there's the weather forecast to check if it is appropriate to play. That's context for making the action of reserving a court.
 
-In code, the specifics of what it is or how is it implemented differs between frameworks. The general idea is that **it's just values used in components**, like values in some sort of handler to make an action.
+In code, the specifics of what it is or how it is implemented differs between frameworks. The general idea is that **it's just values used in components**, like values in some sort of handler to make an action.
 
 It's important to note that it's different from a router and a handler or controller.
-A router maps keys, like a request path, to a handler, a function that can access a context to do something. Example of context in programming are:
+A router maps keys, like a request path, to a handler, a function that can access a context to do something. Examples of context in programming are:
 
 - Function arguments
 - Global values like environment variables
@@ -87,12 +87,12 @@ A router maps keys, like a request path, to a handler, a function that can acces
 Also note that values of those contexts can be derived, like a database connection from environment variables, or the current user from the request.
 
 :::note
-I will consider arguments as context, even when there aren't really contextual
+I will consider arguments as context, even when they aren't really contextual
 :::
 
 ## Patterns
 
-With that in mind, let's explore some different patterns that web frameworks use to pass context to handlers. Patterns are not mutually exclusive, a framework can use more than one. In the beginning of each one, is a minimal Python example that encapsulates the idea of the pattern.
+With that in mind, let's explore some different patterns that web frameworks use to pass context to handlers. Patterns are not mutually exclusive, a framework can use more than one. At the beginning of each one, there is a minimal Python example that encapsulates the idea of the pattern.
 
 ### Context as a parameter (bucket)
 
@@ -103,7 +103,7 @@ def handler(ctx: Ctx):
 
 This is the simpler one: it's just function arguments, a fundamental building block of programming.
 
-Web frameworks, must of the time, have some type of handler tightly coupled to the router or underlying framework, using a namespace of object to store everything that is needed.
+Web frameworks, most of the time, have some type of handler tightly coupled to the router or underlying framework, using a namespace or object to store everything that is needed.
 This is done on [Express][express], [Fastify][fastify], [Koa][koa], [Hono][hono] and [Django][django].
 
 ```js
@@ -120,7 +120,7 @@ router.get("/", (ctx) => {
 [hono]: https://hono.dev/top#hono
 [django]: https://docs.djangoproject.com/en/4.0/intro/tutorial01/#write-your-first-view
 
-The common decoupled version in JavaScript uses the [Request][request-wa] & [Response][response-wa] Web APIs, in web frameworks aimed to run in web-interoperable runtime (following [WinterCG] standards), like [NextJS][nextjs] or [SvelteKit][sveltekit] on [Cloudflare's Workers][cloudflare] or [Bun][bun] runtimes.
+The common decoupled version in JavaScript uses the [Request][request-wa] & [Response][response-wa] Web APIs, in web frameworks aimed to run in web-interoperable runtimes (following [WinterCG] standards), like [NextJS][nextjs] or [SvelteKit][sveltekit] on [Cloudflare's Workers][cloudflare] or [Bun][bun] runtimes.
 
 [request-wa]: https://developer.mozilla.org/en-US/docs/Web/API/Request
 [response-wa]: https://developer.mozilla.org/en-US/docs/Web/API/Response
@@ -131,12 +131,12 @@ The common decoupled version in JavaScript uses the [Request][request-wa] & [Res
 [bun]: https://bun.sh/docs/api/http
 
 ```js
-function fetch(request: Request) {
+async function fetch(request: Request) {
   console.log((await request.json()).value);
 }
 ```
 
-The advantage is that it's a standard, so it's a common interface that can be used by dirent runtime or frameworks. The drawback is missing utilities commonly integrated with the context, like for working with headers or cookies.
+The advantage is that it's a standard, so it's a common interface that can be used by different runtimes or frameworks. The drawback is missing utilities commonly integrated with the context, like for working with headers or cookies.
 
 The pattern also applies to user interface **component** libraries, like [React][react], [Vue][vue] and [Svelte][svelte], where context is passed as **props** to the component.
 
@@ -150,8 +150,8 @@ function MyComponent({ value }) {
 }
 ```
 
-Another area where this patter applies is to <span id="data-loading">data loading or initialization</span>, like in [`getServerSideProps`][getServerSideProps] in NextJS Pages Router, Vue Option API's [`data`][vue-data], and React Class Components [`constructor`][react-constructor].
-In each of the previous examples, the context is builded to be passed to a handler.
+Another area where this pattern applies is to <span id="data-loading">data loading or initialization</span>, like in [`getServerSideProps`][getServerSideProps] in NextJS Pages Router, Vue Option API's [`data`][vue-data], and React Class Components [`constructor`][react-constructor].
+In each of the previous examples, the context is built to be passed to a handler.
 
 [getServerSideProps]: https://nextjs.org/docs/pages/building-your-application/data-fetching/get-server-side-props
 [vue-data]: https://vuejs.org/api/options-state.html#data
@@ -173,7 +173,7 @@ The context can be passed to other components that need some values from it.
 
 :::note
 
-In [Vue docs][vue-options], its mentioned that _the old Options API provides "guard rails" that guide you to put your code into respective **buckets**_. The `data` method in the could be considered a bucket builder in that sense, that initialized everything for the bucket.
+In [Vue docs][vue-options], it's mentioned that _the old Options API provides "guard rails" that guide you to put your code into respective **buckets**_. The `data` method could be considered a bucket builder in that sense, that initializes everything for the bucket.
 
 [vue-options]: https://vuejs.org/guide/extras/composition-api-faq.html#trade-offs
 
@@ -183,9 +183,9 @@ In [Vue docs][vue-options], its mentioned that _the old Options API provides "gu
 
 This type of context passing is ideal for simple functions and medium applications, where the parameters are few and coupled with the responsibility of the component that receives it.
 
-The drawbacks of this pattern arriases when the application grows, and more context passing is needed to create the desired handler.
+The drawbacks of this pattern arises when the application grows, and more context passing is needed to create the desired handler.
 
-**Argument or prop drilling**, is where a value of a context if needed in a deeply nested function, it must be passed through all the intermediate functions. Passing values that aren't used in a function couples more the function to the context, making it more complex.
+**Argument or prop drilling**, is where a value of a context is needed in a deeply nested function, it must be passed through all the intermediate functions. Passing values that aren't used in a function couples more the function to the context, making it more complex.
 
 ```ts
 // [!code word:ctx]
@@ -200,7 +200,7 @@ function helperB(ctx: { name: string, ... }) {
   helperC(ctx);
 }
 
-function handlerA(ctx: { name: string, ... }) {
+function helperA(ctx: { name: string, ... }) {
   helperB(ctx);
 }
 
@@ -212,11 +212,11 @@ function handler(ctx: { name: string, ... }) {
 Imagine if a database connection, user preferences, a logger instance, or other more general available value is needed deep in the application.
 Passing those values with this pattern would be far from ideal.
 
-**Unrelated and coupled initialization or loading**, is where multiple, unrelated responsibilities, need's to be passed to the same bucket representing the context. This can be caused by a bottleneck, that is, when multiple things need to be passed thought as the same context object.
+**Unrelated and coupled initialization or loading**, is where multiple, unrelated responsibilities, need to be passed to the same bucket representing the context. This can be caused by a bottleneck, that is, when multiple things need to be passed through as the same context object.
 
 The examples mentioned in [data loading](#data-loading) all migrated out of this problem. NextJS uses Server Components, Vue the Composition API, and React uses functional components and hooks, to decouple different unrelated data loading or state initialization.
 
-**Typing the context** inherits the problems mentioned above. Different unrelated types could be coupled to the context, witch might be required in deeply nested functions. Libraries with more Typescript support, like [tRPC](https://trpc.io/), try to give the best DX around that, but one might still end with the problems mentioned above.
+**Typing the context** inherits the problems mentioned above. Different unrelated types could be coupled to the context, which might be required in deeply nested functions. Libraries with more TypeScript support, like [tRPC](https://trpc.io/), try to give the best DX around that, but one might still end with the problems mentioned above.
 
 ### Context as an instance (controller)
 
@@ -226,11 +226,11 @@ class Controller(BaseController):
         print(self.value)
 ```
 
-Called usually by controller, this pattern **creates a instance that will hold the context**, and a method that will use it.
+Usually called controller, this pattern **creates an instance that will hold the context**, and a method that will use it.
 
 [rails]: https://rubyonrails.org/
 
-[Rail's Action Controller][rails-ac] and other class based frameworks like [AdomisJS][adonis-c] use this pattern, where class based techniques are used to compose steps that will be executed in a request. For example:
+[Rail's Action Controller][rails-ac] and other class based frameworks like [AdonisJS][adonis-c] use this pattern, where class based techniques are used to compose steps that will be executed in a request. For example:
 
 [rails-ac]: https://guides.rubyonrails.org/action_controller_overview.html#methods-and-actions
 [adonis-c]: https://docs.adonisjs.com/guides/controllers
@@ -300,11 +300,11 @@ response = controller.index
 Excluding the controller code, that would be hidden in a framework, the code is incredibly simple and readable. Patterns like mixins, class macros, and template methods help to create **clear, reusable and uncoupled code**.
 
 The limits of this pattern are the limits of OOP in the language.
-Rails shines thanks to Ruby, while JavaScript lacks good OOP support, specially with TypeScript (see for example [mixins in TS][ts-mixins]).
+Rails shines thanks to Ruby, while JavaScript lacks good OOP support, especially with TypeScript (see for example [mixins in TS][ts-mixins]).
 
 [ts-mixins]: https://www.typescriptlang.org/docs/handbook/mixins.html
 
-One important consideration, is the OOP requires discipline. I believe that it isn't coincidence that the creator ot Rails, [DHH][dhh], is known for his strong and sometimes radical opinions in software development. OOP is a path to hell if not used with knowledge (design patterns) and responsibility (SOLID).
+One important consideration, is that OOP requires discipline. I believe that it isn't coincidence that the creator of Rails, [DHH][dhh], is known for his strong and sometimes radical opinions in software development. OOP is a path to hell if not used with knowledge (design patterns) and responsibility (SOLID).
 
 [dhh]: https://dhh.dk/
 
@@ -321,7 +321,7 @@ Here, some global value, object or function is used to hold context.
 
 The common use case for this type of pattern is in **singleton-like objects**, like database connections, environment variables, loggers, or other sort of global state.
 
-Another use case is **event and state management**. Most UI frameworks store a global variable hidden from the user, and exposes functions to work with it.
+Another use case is **event and state management**. Most UI frameworks store a global variable hidden from the user, and expose functions to work with it.
 For example, React's `useState`, that works by using a private global variable to determine the current component, and the `use*` functions to work with it.
 
 ```jsx
@@ -339,7 +339,7 @@ function Counter() {
 }
 ```
 
-In backend frameworks, a popular example is [Flask]. Flask uses a request context to track request-level data during a request, that is accessed by using a proxy. This works works with the same principles as showed in the React example, the request information is added to a global variable, and then, the handler is called.
+In backend frameworks, a popular example is [Flask]. Flask uses a request context to track request-level data during a request, that is accessed by using a proxy. This works with the same principles as shown in the React example, the request information is added to a global variable, and then, the handler is called.
 
 [flask]: https://flask.palletsprojects.com/en/2.0.x/
 
@@ -378,10 +378,11 @@ const work = (message: number | string) => console.log(message);
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 function once<A extends any[], R>(fn: Fn<A, R>): Fn<A, R> {
-	let v: R | Symbol = Symbol();
+	const onceSentryValue = Symbol();
+	let v: R | symbol = onceSentryValue;
 	// If v is the sentry value, assign v to the result value
 	// of the function, and return v. Otherwise, return v.
-	return (...a) => (v === onceSentryValue ? (v = fn(...a)) : v);
+	return (...a) => (v === onceSentryValue ? (v = fn(...a)) : (v as R));
 }
 
 const onceWork = once(work);
@@ -389,7 +390,7 @@ onceWork("this runs");
 onceWork("but this doesn't");
 ```
 
-The `once` functions memoizes the result of the function, so it's only called once. The next step is to add a mechanism to inject context when a function is called and clean it after. To avoid `try`/`finally` repetition, a wrapper (or decorator) is needed.
+The `once` function memoizes the result of the function, so it's only called once. The next step is to add a mechanism to inject context when a function is called and clean it after. To avoid `try`/`finally` repetition, a wrapper (or decorator) is needed.
 
 ```ts
 // Global store, to store the sentry value for each context
@@ -444,10 +445,10 @@ withCtx(() => {
 });
 ```
 
-This works with fully synchronous code, but it's not enough for asynchronous code or threads in another languages.
+This works with fully synchronous code, but it's not enough for asynchronous code or threads in other languages.
 When an async function is called, it's added to a queue to be executed in a new call stack, so the context is lost.
 
-The solution is to hook into runtime APIs. In Python, the stdlib [contextvars][contextvars], used by Flask, supports threads and async code, and in JavaScript, [AsyncLocalStorage][als] from node and the [AsyncContext][acontext] tc39 proposal. Using AsyncLocalStorage, to solution would be:
+The solution is to hook into runtime APIs. In Python, the stdlib [contextvars][contextvars], used by Flask, supports threads and async code, and in JavaScript, [AsyncLocalStorage][als] from node and the [AsyncContext][acontext] tc39 proposal. Using AsyncLocalStorage, the solution would be:
 
 [contextvars]: https://docs.python.org/3/library/contextvars.html
 [als]: https://nodejs.org/api/async_context.html#class-asynclocalstorage
@@ -528,7 +529,7 @@ That's [how NextJS handles server actions][nextjs-sa]! NextJS uses stores to det
 
 [nextjs-sa]: https://github.com/vercel/next.js/blob/canary/packages/next/src/client/components/headers.ts#L36
 
-The [experimental feature][nitro-ac] in [Nitro][nitro], the web server that powers [Nuxt][nuxt] and [Solid Start][solid-start] (via [Vinxi][vinxi]), follows this pattern and has similar implementaron. The stable version needs to pass around an event object to provide the same functionality.
+The [experimental feature][nitro-ac] in [Nitro][nitro], the web server that powers [Nuxt][nuxt] and [Solid Start][solid-start] (via [Vinxi][vinxi]), follows this pattern and has similar implementation. The stable version needs to pass around an event object to provide the same functionality.
 
 [nitro]: https://nitro.unjs.io
 [nitro-ac]: https://nitro.unjs.io/guide/utils#experimental-composition-api
@@ -536,7 +537,7 @@ The [experimental feature][nitro-ac] in [Nitro][nitro], the web server that powe
 [solid-start]: https://solidstart.dev/
 [vinxi]: https://vinxi.vercel.app/
 
-This pattern work similar to the context as a instance pattern. The `self` or `this` are implicit thanks to a global store, and some of the same patterns, like template method, can be used. So this pattern might as well require discipline and sufficient knowledge to be used properly.
+This pattern works similarly to the context as an instance pattern. The `self` or `this` are implicit thanks to a global store, and some of the same patterns, like template method, can be used. So this pattern might as well require discipline and sufficient knowledge to be used properly.
 
 ### Context as dependencies (injection)
 
@@ -545,7 +546,7 @@ def handler(value: Annotated[Value, getValue]):
     print(value)
 ```
 
-This might seem as the same as the context as a parameter pattern. The difference is that here, there's an underlying mechanism that gives only values that the handler declares as needed.
+This might seem the same as the context as a parameter pattern. The difference is that here, there's an underlying mechanism that gives only values that the handler declares as needed.
 
 ```py
 required_values = inspect(handler)
@@ -560,50 +561,50 @@ This pattern powers [FastAPI][fastapi-di], and is used in frameworks like [NestJ
 
 :::note
 
-I find funny that FastAPI in Python, and NextJS in TypeScript, both read type annotations **at runtime**, event thought they aren't typed languages.
+I find it funny that FastAPI in Python, and NestJS in TypeScript, both read type annotations **at runtime**, even though they aren't typed languages.
 
-- Python annotations [started as a way to document a function](pep-3107) and now used to **inject dependencies** and other metaprogramming magic.
+- Python annotations [started as a way to document a function][pep-3107] and now used to **inject dependencies** and other metaprogramming magic.
 - TypeScript types aren't supposed to be read in runtime, but when certain conditions are met ([`emitDecoratorMetadata`][ts-dec-meta]), the type is available, so NestJS and [TypeORM][type-orm] took advantage.
 
-[pep-3207]: https://peps.python.org/pep-3107/
+[pep-3107]: https://peps.python.org/pep-3107/
 [ts-dec-meta]: https://www.typescriptlang.org/tsconfig#emitDecoratorMetadata
 [type-orm]: https://typeorm.io/
 
 :::
 
 The implementation of this pattern is complex and out of scope of this article.
-It might require specific languages features or a complex annotation system, and to build a dependency graph to analyze and provide the values.
+It might require specific language features or a complex annotation system, and to build a dependency graph to analyze and provide the values.
 
 One of the main advantages that I observed was **static analysis**.
-At declaring the required types, FastAPI and NestJS will inject them, and even provide utilities thanks to that information, like OpenAPI documentation in FastAPI and NestJS Devtools.
+By declaring the required types, FastAPI and NestJS will inject them, and even provide utilities thanks to that information, like OpenAPI documentation in FastAPI and NestJS Devtools.
 
-The disadvantage come from the limits of the injection mechanism.
-The order of execution could be more implicit that desired.
+The disadvantage comes from the limits of the injection mechanism.
+The order of execution could be more implicit than desired.
 Also, there might be limits on where this smart dependency injection can be used,
-for example, in FastAPI, it can only be usen in path operations and it's dependencies.
+for example, in FastAPI, it can only be used in path operations and their dependencies.
 
 ## Conclusion
 
 I found 4 types of patterns of passing context:
 
-- As a **parameter**, like in most express-like frameworks, where most of information is passed thought a `ctx` object. The main problems are argument drilling and unrelated and coupled initialization.
-- As an **instance**, like in Rails. It allows clear, reusable and uncoupled code, with the limitations been the limits of OOP in the language.
-- As a **global-like**, like global singletons or frameworks like Flask, React and Nitro. The implementation is usually complex, but it's hidden complexly from the user. Has similar capabilities to the instance pattern.
+- As a **parameter**, like in most express-like frameworks, where most of information is passed through a `ctx` object. The main problems are argument drilling and unrelated and coupled initialization.
+- As an **instance**, like in Rails. It allows clear, reusable and uncoupled code, with the limitations being the limits of OOP in the language.
+- As a **global-like**, like global singletons or frameworks like Flask, React and Nitro. The implementation is usually complex, but it's complexity hidden from the user. Has similar capabilities to the instance pattern.
 - As **dependencies**, like in FastAPI. Might provide great DX thanks to static analysis and utilities, but might have stricter limits on how it can be used.
 
-Passing as information as arguments is a fundamental part of programming, but when applications grows, it's important to consider alternatives for key information.
+Passing information as arguments is a fundamental part of programming, but when applications grow, it's important to consider alternatives for key information.
 
-Instance based with OOP frameworks has thrived along the years, like Rails, and the showed advantages show why.
-Modern JS frameworks might opt to new and, more experimental, global-like patterns thanks to limitations in JS OOP and the raise of function based composability.
+Instance based with OOP frameworks has thrived along the years, like Rails, and the shown advantages show why.
+Modern JS frameworks might opt to new and, more experimental, global-like patterns thanks to limitations in JS OOP and the rise of function based composability.
 
 Declaring the required dependencies can provide solutions and utilities. Like `useContext` in React, where the values are injected thanks to a global-like mechanism. Or FastAPI automatic OpenAPI documentation.
 Used in conjunction with other patterns, it could be powerful.
 
-I had joy making the Rails-like example, using Flask as it where some sort of React component or hook, thanks to the global-like context pattern, and making the React `cache`-like function.
+I had joy making the Rails-like example, using Flask as if it were some sort of React component or hook, thanks to the global-like context pattern, and making the React `cache`-like function.
 
-Steeping outside of what a framework provides, or the usual argument passing for every function, led me to see other posibilites to pass context around a complex application, without been to tied to a router or framework.
+Stepping outside of what a framework provides, or the usual argument passing for every function, led me to see other possibilities to pass context around a complex application, without being too tied to a router or framework.
 
-## Adicional notes
+## Additional notes
 
 - While Django has [class-based views](https://docs.djangoproject.com/en/5.0/topics/class-based-views/intro/), and Nest uses [class based-controllers](https://docs.nestjs.com/controllers#request-object), the request is not passed to the instance by default, so I don't consider them as context as an instance.
-- I read Keaton Brandt's [“Context: The missing feature of Programming Languages”](https://medium.com/source-and-buggy/context-the-missing-feature-of-programming-languages-7c1095fe8d32). It's focus is more on compiled languages and the global context that I mentioned. The linked articles and research focus more on programming language theory.
+- I read Keaton Brandt's [“Context: The missing feature of Programming Languages”](https://medium.com/source-and-buggy/context-the-missing-feature-of-programming-languages-7c1095fe8d32). Its focus is more on compiled languages and the global context that I mentioned. The linked articles and research focus more on programming language theory.

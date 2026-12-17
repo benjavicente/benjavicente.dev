@@ -135,9 +135,9 @@ So what can we do?
 
 ## My solution with utility classes and cascade layers
 
-TailwindCSS might be the most productive CSS framework for building applications, But at the other hand, TailwindCSS (alone) isn't great at building design systems that solve problems like this “fancy” card.
+TailwindCSS might be the most productive CSS framework for building applications, but on the other hand, TailwindCSS (alone) isn't great at building design systems that solve problems like this “fancy” card.
 
-Lets check what component libraries like [Shadcn](https://ui.shadcn.com/) do in their card components:
+Let's check what component libraries like [Shadcn](https://ui.shadcn.com/) do in their card components:
 
 
 ```tsx
@@ -187,7 +187,7 @@ function Divider({ className, ...props }) {
 }
 ```
 
-It starts to get messy, and there's still missing how we can make it responsive.
+It starts to get messy, and it's still missing how we can make it responsive.
 The solution to that would be to create a couple of TailwindCSS utilities:
 
 ```css
@@ -302,9 +302,9 @@ There it is, a card component that provides unwritable defaults, provides a resp
 
 ### Variable naming
 
-One neat thing that CSS variables have in comparison to clases is that CSS variables are “scoped” in the element tree. That means that only if the the element or it's descendants use the variable, it will be applied.
+One neat thing that CSS variables have in comparison to classes is that CSS variables are “scoped” in the element tree. That means that only if the element or its descendants use the variable, it will be applied.
 
-So we can abuse that and simplify the naming of the variables. Just use `--border-color` and `--padding` instad of prefixing it with `card-`. If those variables are set on the `card` class, it doesn't matter what values the ancestor elements have.
+So we can abuse that and simplify the naming of the variables. Just use `--border-color` and `--padding` instead of prefixing it with `card-`. If those variables are set on the `card` class, it doesn't matter what values the ancestor elements have.
 
 If those CSS variables aren't set on the `body` or layout div, it's unlikely that there will be weird collisions with other components.
 
@@ -316,13 +316,13 @@ That's why it's mostly an industry standard to use a system to compile or scope 
 
 ### `if` function
 
-This is relatively new, it's just a week after it landed it [Chrome 137](https://developer.chrome.com/blog/new-in-chrome-137)! The main benefit of the `if` function is to style elements based on context, sort of like style queries. 
+This is relatively new, it's just a week after it landed in [Chrome 137](https://developer.chrome.com/blog/new-in-chrome-137)! The main benefit of the `if` function is to style elements based on context, sort of like style queries. 
 
-The implementation `card-row` and `card-col` utilities has a “code-smell”: it defines styles at a distance. This isn't really a problem since it's doesn't leak to the rest of the code, but with the power of the `if` function, we can avoid that:
+The implementation of the `card-row` and `card-col` utilities has a “code-smell”: it defines styles at a distance. This isn't really a problem since it doesn't leak to the rest of the code, but with the power of the `if` function, we can avoid that:
 
 
 ```css
-/* We don't define styles here, only context that styles needs */
+/* We don't define styles here, only context that styles need */
 @utility card-row {
   --card-dir: "row";
 }

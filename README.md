@@ -1,6 +1,6 @@
 # [benjavicente.dev](https://benjavicente.dev)
 
-Personal site and blog build with:
+Personal site and blog built with:
 
 - [React](https://reactjs.org/) on [Next.js](https://nextjs.org/)'s App Router with [TypeScript](https://www.typescriptlang.org/).
 - [MDX](https://mdxjs.com/) with [MDXRemote for Server Components](https://github.com/hashicorp/next-mdx-remote?tab=readme-ov-file#react-server-components-rsc--nextjs-app-directory-support) for blog posts.

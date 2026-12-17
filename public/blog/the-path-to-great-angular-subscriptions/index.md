@@ -4,7 +4,7 @@ date: 2026-09-13
 description: How to properly subscribe to an external store in Angular
 ---
 
-This was the path I took while learning about how to properly do subscriptions in Angular, for adapting external libraries. You can see my full explorations in [this repository](https://github.com/benjavicente/angular-sub). While that code was made with the help of AI, the general exploration and this post are not (exluding finding typos).
+This was the path I took while learning about how to properly do subscriptions in Angular, for adapting external libraries. You can see my full explorations in [this repository](https://github.com/benjavicente/angular-sub). While that code was made with the help of AI, the general exploration and this post are not (excluding finding typos).
 
 ---
 

@@ -8,7 +8,7 @@ async function getPostComponents(slug: string) {
 	const dir = `./public/blog/${slug}`;
 	const files = fs.readdirSync(dir, { withFileTypes: true });
 
-	const re = /^components.(js|jsx|ts|tsx)$/;
+	const re = /^components\.(js|jsx|ts|tsx)$/;
 
 	const componentsFiles = files
 		.map((file) => {
@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: { params: Promise<{ postSlug:
 		authors: [{ name: "Benja Vicente", url: "https://benjavicente.dev" }],
 		openGraph: {
 			title,
+			description,
 			type: "article",
 			images: [`blog/${postSlug}/og.png`],
 		},
@@ -52,7 +53,6 @@ export async function generateMetadata({ params }: { params: Promise<{ postSlug:
 			card: "summary_large_image",
 			title,
 			description,
-			site: "/",
 			images: [`blog/${postSlug}/og.png`],
 		},
 	};

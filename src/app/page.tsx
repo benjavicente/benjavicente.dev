@@ -49,10 +49,10 @@ export default function Home() {
 					The SolidJS community, <a href="https://dev.to/ryansolid">Ryan Carniato</a>, <a href="https://x.com/devagrawal09">Dev Agrawal</a>
 				</li>
 				<li>
-					<a href="https://bsky.app/profile/devongovett.bsky.social">Devon Govett</a> (React Aria, Parcel, lightingcss)
+					<a href="https://bsky.app/profile/devongovett.bsky.social">Devon Govett</a> (React Aria, Parcel, lightningcss)
 				</li>
 				<li>
-					<a href="https://x.com/Jonathan_Blow">Jhonathan Blow</a>, <a href="https://caseymuratori.com/">Casey Muratori</a>,{" "}
+					<a href="https://x.com/Jonathan_Blow">Jonathan Blow</a>, <a href="https://caseymuratori.com/">Casey Muratori</a>,{" "}
 					<a href="https://bettersoftwareconference.com/">better software conference</a>
 				</li>
 				<li>
@@ -60,7 +60,7 @@ export default function Home() {
 					the <a href="https://www.convex.dev/podcast">Databased podcast</a>
 				</li>
 				<li>
-					The Platenscale team, <a href="https://x.com/benjdicken">Ben Dicken</a>&apos;s posts on{" "}
+					The PlanetScale team, <a href="https://x.com/benjdicken">Ben Dicken</a>&apos;s posts on{" "}
 					<a href="https://planetscale.com/blog">their blog</a>
 				</li>
 				<li>

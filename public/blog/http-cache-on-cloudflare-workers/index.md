@@ -1,15 +1,15 @@
 ---
 title: "HTTP Cache: Finding a performance improvement on frameworks on Cloudflare Workers"
-date: 2025-05-11
+date: 2025-05-12
 description: "How a hackathon project led me to find a simple way to speed up startup times of web apps on Cloudflare Workers"
 ---
 
 At a hackathon (Platanus Build Night, 25/04/2025), I experimented with Cloudflare Workers' new Static Assets feature, which allowed me to build email handling and a static site with the same domain _and_ deployment with ease.
 
-Static Assets allows to, as its name says, to have static assets deployed with Workers, to serve complete web apps with all the features of Cloudflare, which wasn't possible before. It was [relatively new (08/04/2025)](http://blog.cloudflare.com/full-stack-development-on-cloudflare-workers/), after a 6-month beta.
+Static Assets allows, as its name says, static assets to be deployed with Workers, to serve complete web apps with all the features of Cloudflare, which wasn't possible before. It was [relatively new (08/04/2025)](http://blog.cloudflare.com/full-stack-development-on-cloudflare-workers/), after a 6-month beta.
 
 This addition improves the support of deployments of popular frameworks, like Next.js with [OpenNext](https://opennext.js.org/cloudflare). Going back to the story,
-for the hackathon I used a simple Vite + Tanstack Router app, since I didn't need SSR and queries were to my Convex backend, with the addition of Email Workers.
+for the hackathon I used a simple Vite + TanStack Router app, since I didn't need SSR and queries were to my Convex backend, with the addition of Email Workers.
 
 It went great! The deployment of the app was like 3s for Convex on save, and like 10s for Cloudflare with the deploy command, which I believe allowed me to complete the app in less than 10 hours. 
 
@@ -151,7 +151,7 @@ So, to fix this problem, it's necessary to create a `_headers` file that adds sp
     Cache-Control: public, max-age=31536000, immutable
 ```
 
-Lets look at the performance with the cache populated and the new headers:
+Let's look at the performance with the cache populated and the new headers:
 
 ![Performance panel of Chrome. The 3 groups of requests of CSS and JS were reduced to be nearly instantaneous.](./with-disk-cache.png)
 
@@ -197,7 +197,7 @@ function App() {
 }
 ```
 
-The thing is, that the `useConvexAuth` hook doesn't work well in Tanstack Router (and probably other frameworks), since it's a hook, and frameworks usually expect normal JS functions. What `useConvexAuth` really is, is a Promise in a hook's disguise. So I removed the disguise to create a promise:
+The thing is, that the `useConvexAuth` hook doesn't work well in TanStack Router (and probably other frameworks), since it's a hook, and frameworks usually expect normal JS functions. What `useConvexAuth` really is, is a Promise in a hook's disguise. So I removed the disguise to create a promise:
 
 ```ts
 export function useAuth() {

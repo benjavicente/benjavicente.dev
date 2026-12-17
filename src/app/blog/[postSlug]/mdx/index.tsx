@@ -8,7 +8,7 @@ import remarkDirective from "remark-directive";
 import remarkGfm from "remark-gfm";
 import { headingsComponents } from "./headings";
 import { remarkMdxEvalCodeBlock } from "./evalJSBlock";
-import { rehypeShiki, rehypeShikiOptions } from "./codeHiglighter";
+import { rehypeShiki, rehypeShikiOptions } from "./codeHighlighter";
 import { remarkCallouts } from "./callouts";
 
 const MDXRemoteOptions: MDXRemoteProps["options"] = {

@@ -8,7 +8,7 @@ As a mainly frontend developer who is writing a frontend development blog,
 I must say, maybe with a small bias, that frontend development starts harder than most of
 backend development. It's an unavoidable distributed problem!
 
-But honestly, one of the biggest paint points is that frontend tooling and concepts are usually lack documentation, and are often intermingled with each other. Usually, there are guides and documentation about specific tools, and not really about the concepts around them.
+But honestly, one of the biggest pain points is that frontend tooling and concepts usually lack documentation, and are often intermingled with each other. Usually, there are guides and documentation about specific tools, and not really about the concepts around them.
 
 So, as any software developer, here I will present you my own convention of concepts and tools that I believe are important for frontend development. This post doesn't intend to cover historical context or libraries, but I highly recommend you to explore on your own.
 
@@ -96,7 +96,7 @@ While data can be fetched by the messaging protocol, for a better experience for
 
 - Caching, cache invalidation, and garbage collection
 - Deduplication of requests
-- Retries and pooling
+- Retries and polling
 - Background updates of stale data
 - Optimistic updates
 - Prefetching utilities
@@ -454,7 +454,7 @@ If you need to change your own codebase, you can use **generative AI to build co
 ## Items that didn't make the cut for this post
 
 - Security
-- Internalization
+- Internationalization
 - Transpilation
 - Persistent data storages on the client
 - JS Runtimes (node, deno, bun, workerd)
