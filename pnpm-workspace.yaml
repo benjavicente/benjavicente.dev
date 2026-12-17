@@ -5,5 +5,8 @@ allowBuilds:
   workerd: true
   sharp: true
 
+minimumReleaseAgeExclude:
+  - satori@0.67.0
+
 update:
   githubActions: true

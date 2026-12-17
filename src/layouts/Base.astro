@@ -1,0 +1,46 @@
+---
+import "@fontsource-variable/inter";
+import "../styles/global.css";
+
+interface Props {
+	title?: string;
+	description?: string;
+	/** Path of a preview image, relative to the site root. Marks the page as an article. */
+	image?: string;
+}
+
+const { title = "BenjaVicente", description, image } = Astro.props;
+const imageURL = image ? new URL(image, Astro.site).href : undefined;
+const favicon =
+	"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧑‍🦰</text></svg>";
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>{title}</title>
+		{description && <meta name="description" content={description} />}
+		<link rel="icon" href={favicon} />
+		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
+		{
+			imageURL && (
+				<>
+					<meta name="author" content="Benja Vicente" />
+					<meta property="og:title" content={title} />
+					{description && <meta property="og:description" content={description} />}
+					<meta property="og:type" content="article" />
+					<meta property="og:image" content={imageURL} />
+					<meta name="twitter:card" content="summary_large_image" />
+					<meta name="twitter:title" content={title} />
+					{description && <meta name="twitter:description" content={description} />}
+					<meta name="twitter:image" content={imageURL} />
+				</>
+			)
+		}
+	</head>
+	<body>
+		<slot />
+	</body>
+</html>

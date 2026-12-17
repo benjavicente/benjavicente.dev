@@ -1,0 +1,22 @@
+---
+import type { ComponentProps } from "astro/types";
+import Base from "./Base.astro";
+
+type Props = ComponentProps<typeof Base>;
+
+const isBlogIndex = Astro.url.pathname === "/blog/";
+---
+
+<Base {...Astro.props}>
+	<div id="progress"></div>
+	<nav>
+		<header
+			class="limit-width text-forest-100 -space-x-0.5 px-4 py-8 text-2xl font-[450] tracking-tight decoration-orange-500 decoration-2 underline-offset-1"
+		>
+			<a href="/" class="underline decoration-orange-500 hover:decoration-double">BenjaVicente</a>{" "}
+			<span>/</span>{" "}
+			<a href="/blog/" class:list={["underline hover:decoration-double", isBlogIndex && "decoration-transparent"]}>Blog</a>
+		</header>
+	</nav>
+	<slot />
+</Base>

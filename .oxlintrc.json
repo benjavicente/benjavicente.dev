@@ -1,6 +1,6 @@
 {
 	"$schema": "./node_modules/oxlint/configuration_schema.json",
-	"plugins": ["react", "nextjs", "typescript", "import"],
+	"plugins": ["typescript", "import"],
 	"categories": {
 		"correctness": "error"
 	},
@@ -8,5 +8,5 @@
 		"builtin": true,
 		"browser": true
 	},
-	"ignorePatterns": [".next", "out"]
+	"ignorePatterns": ["dist", ".astro"]
 }
