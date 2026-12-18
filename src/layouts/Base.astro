@@ -2,6 +2,7 @@
 import { Font } from "astro:assets";
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
+import "virtual:shiki-colors.css";
 
 interface Props {
 	title?: string;
@@ -26,6 +27,9 @@ const favicon =
 		<Font cssVariable="--font-inter" preload />
 		<!-- Swap pages in place (like an SPA) instead of a full reload. No animation. -->
 		<ClientRouter fallback="swap" />
+		<!-- Hide the View Transitions API from the router so it swaps directly, without first
+		     capturing the old page for an animation we don't use. -->
+		<script is:inline>document.startViewTransition = undefined;</script>
 		<link rel="icon" href={favicon} />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
 		{

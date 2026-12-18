@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 import { defineConfig, fontProviders } from "astro/config";
 
 import { calloutsPlugin, headingAnchorsPlugin } from "./src/markdown/plugins";
-import { shikiConfig } from "./src/markdown/shiki";
+import { shikiColorsCss, shikiConfig } from "./src/markdown/shiki";
 
 export default defineConfig({
 	site: "https://benjavicente.dev",
@@ -43,6 +43,6 @@ export default defineConfig({
 		shikiConfig,
 	},
 	vite: {
-		plugins: [tailwindcss()],
+		plugins: [tailwindcss(), shikiColorsCss()],
 	},
 });
