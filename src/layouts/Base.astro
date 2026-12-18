@@ -50,6 +50,12 @@ const favicon =
 				</>
 			)
 		}
+		<!-- Cloudflare Web Analytics (Pages injected this automatically; Workers don't). -->
+		<script
+			is:inline
+			defer
+			src="https://static.cloudflareinsights.com/beacon.min.js"
+			data-cf-beacon='{"token": "85f9cc6767634cd9b5625a23e96a4908", "spa": true}'></script>
 	</head>
 	<body>
 		<slot />

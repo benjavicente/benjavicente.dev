@@ -15,6 +15,7 @@ const { title, description, date } = post.data;
 ---
 
 <Blog title={title} description={description} image={`/blog/${post.id}/og.png`} markdown={`/blog/${post.id}/index.md`}>
+	<main>
 	<article class="limit-width with-progress px-4 pt-6 pb-24">
 		<div class="mb-8">
 			<h1 class="mb-2 text-2xl font-semibold text-balance text-orange-500 md:text-3xl">{title}</h1>
@@ -27,4 +28,5 @@ const { title, description, date } = post.data;
 			<Content />
 		</div>
 	</article>
+	</main>
 </Blog>

@@ -11,4 +11,4 @@ Personal site and blog built with:
 
 Each post is a folder in `src/content/blog/<slug>/` with an `index.mdx` and the images or components it uses.
 
-Deployed to Cloudflare via GitHub Actions.
+Deployed to Cloudflare Workers (static assets) via GitHub Actions, configured in `cloudflare.config.ts`.

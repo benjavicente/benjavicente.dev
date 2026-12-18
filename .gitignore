@@ -8,6 +8,7 @@
 # local env and Cloudflare local state
 .env*
 .dev.vars*
+/.cloudflare/
 /.wrangler/
 
 # drafts (kept locally)
