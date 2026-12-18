@@ -1,5 +1,5 @@
 ---
-import "@fontsource-variable/inter";
+import { Font } from "astro:assets";
 import "../styles/global.css";
 
 interface Props {
@@ -22,6 +22,7 @@ const favicon =
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		{description && <meta name="description" content={description} />}
+		<Font cssVariable="--font-inter" preload />
 		<link rel="icon" href={favicon} />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
 		{
