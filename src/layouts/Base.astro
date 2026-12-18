@@ -1,5 +1,6 @@
 ---
 import { Font } from "astro:assets";
+import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 
 interface Props {
@@ -16,13 +17,15 @@ const favicon =
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" transition:animate="none">
 	<head>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>{title}</title>
 		{description && <meta name="description" content={description} />}
 		<Font cssVariable="--font-inter" preload />
+		<!-- Swap pages in place (like an SPA) instead of a full reload. No animation. -->
+		<ClientRouter fallback="swap" />
 		<link rel="icon" href={favicon} />
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
 		{

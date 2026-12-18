@@ -11,10 +11,8 @@ export default defineConfig({
 	site: "https://benjavicente.dev",
 	trailingSlash: "always",
 	build: { format: "directory" },
-	// Every internal link is fetched on hover. With `clientPrerender`, Chromium also prerenders it,
-	// so the click shows an already-rendered page.
+	// Every internal link is fetched on hover, so the client router swaps in an already-downloaded page.
 	prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-	experimental: { clientPrerender: true },
 	// Self-hosted Inter, preloaded, with a metric-matched fallback so text doesn't jump when it loads.
 	fonts: [
 		{
