@@ -9,9 +9,11 @@ interface Props {
 	description?: string;
 	/** Path of a preview image, relative to the site root. Marks the page as an article. */
 	image?: string;
+	/** Path of the page's Markdown source, advertised as an alternate version. */
+	markdown?: string;
 }
 
-const { title = "BenjaVicente", description, image } = Astro.props;
+const { title = "BenjaVicente", description, image, markdown } = Astro.props;
 const imageURL = image ? new URL(image, Astro.site).href : undefined;
 const favicon =
 	"data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🧑‍🦰</text></svg>";
@@ -31,6 +33,7 @@ const favicon =
 		     capturing the old page for an animation we don't use. -->
 		<script is:inline>document.startViewTransition = undefined;</script>
 		<link rel="icon" href={favicon} />
+		{markdown && <link rel="alternate" type="text/markdown" href={markdown} />}
 		<link rel="canonical" href={new URL(Astro.url.pathname, Astro.site).href} />
 		{
 			imageURL && (
