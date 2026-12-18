@@ -1,4 +1,5 @@
 import { readFile } from "node:fs/promises";
+import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 import type { APIRoute, GetStaticPaths } from "astro";
 import satori from "satori";
@@ -12,7 +13,10 @@ export const getStaticPaths = (async () => {
 
 const forest = { 400: "#94b5b8", 600: "#48676a", 900: "#0f2429" };
 
-const fonts = Promise.all([readFile("./src/fonts/Inter-Bold.ttf"), readFile("./src/fonts/Inter-Regular.ttf")]);
+// Satori can't read woff2 or variable fonts, so it gets Fontsource's static woff files.
+const interFile = (weight: number) =>
+	readFile(createRequire(import.meta.url).resolve(`@fontsource/inter/files/inter-latin-${weight}-normal.woff`));
+const fonts = Promise.all([interFile(700), interFile(400)]);
 
 // Satori takes React-element-shaped objects, so no JSX runtime is needed.
 const h = (type: string, style: Record<string, unknown>, children: unknown) => ({ type, props: { style, children } });
