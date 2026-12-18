@@ -103,7 +103,7 @@ Also, using RSC makes the loader waterfall problem insignificant. Each page coul
 - NextJS App dir is the only framework that _works great_ with RSC. There are experimental implementations like [Waku](https://github.com/dai-shi/waku). The React team hasn't provided stable APIs to work with RSC, so the advances of RSC are limited to NextJS.
 - React Router and TanStack Router are _really great_ for apps that need to be more client side. They try to solve the problems of SSR with RemixJS and TanStack Start, but are still limited on the inconsistencies and hacks that SSR brings.
 
-![Diagram of the routing layers in React frameworks](./react-routing-layers.svg)
+![Three kinds of components in a row: Server Components (with RSC), Hybrid Components (with "use client") and Client Only Components (with React.lazy). NextJS routing spans all three. React Router and TanStack Router only route from Hybrid Components onwards.](./react-routing-layers.svg)
 
 NextJS App dir provides a server routing mechanism thanks to RSC, but when a part of the application requires some sort of fully client side routing, in NextJS [we are left with primitive methods like from `window.history` to avoid reloading the page](https://nextjs.org/docs/app/building-your-application/routing/linking-and-navigating#using-the-native-history-api). That's not great for a modern frontend framework.
 
@@ -111,7 +111,7 @@ Note that the problems of client side routers arise when more hybrid components 
 
 Can the flexibility of RSC be used to solve these problems?
 
-![Diagram comparing React routing frameworks](./react-routing-frameworks.svg)
+![Three framework approaches compared. Remix (React Router SSR) and TanStack Start: mostly Hybrid Components SSR with a client router, with problems like window checks, the loader bucket anti-pattern, router manifest loading and unclear places where code runs, plus a "zen" Client Only part with simple browser JS. NextJS: mostly Server Components with the server (App) router, giving better control of what ships to the browser, but asking how to do client-side navigation or preloading. A proposed "????" framework: Server Components for the best of server-controlled routing, a thin Hybrid layer only when really needed, and Client Only Components integrated with fully client-side routing.](./react-routing-frameworks.svg)
 
 ## The missing piece
 
@@ -119,7 +119,7 @@ What if we treat the router tree just like a [component tree with "use client"](
 
 This is nothing new, React Router has done this for a while. But let's introduce the same idea of the separation of client vs server that RSC has.
 
-![Router tree with server and client nodes](./router-tree.svg)
+![A router tree. The root Router Node branches to /home and /about (blue, server-routed) and, through a "use client" boundary, to a Notes sub-router node (yellow) whose children /notes and /notes/new are routed on the client.](./router-tree.svg)
 
 Imagine that the blue nodes are handled like NextJS App dir, and when a "use client" directive is found on the router, a fully client side router like TanStack Router takes over navigation.
 

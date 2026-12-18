@@ -4,10 +4,11 @@ import { z } from "astro/zod";
 
 const blog = defineCollection({
 	// Each post is a folder: `src/content/blog/<slug>/index.mdx` plus its images and components.
+	// Drafts live in git-ignored `.draft-<slug>/` folders and only show up in `astro dev`.
 	loader: glob({
 		base: "./src/content/blog",
-		pattern: "*/index.mdx",
-		generateId: ({ entry }) => entry.split("/")[0],
+		pattern: import.meta.env.DEV ? ["*/index.mdx", ".draft-*/index.{md,mdx}"] : "*/index.mdx",
+		generateId: ({ entry }) => entry.split("/")[0]!.replace(/^\./, ""),
 	}),
 	schema: z.object({
 		title: z.string(),
