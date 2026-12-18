@@ -13,14 +13,14 @@ export default defineConfig({
 	build: { format: "directory" },
 	// Every internal link is fetched on hover, so the client router swaps in an already-downloaded page.
 	prefetch: { prefetchAll: true, defaultStrategy: "hover" },
-	// Inter 4 from Fontsource (weight + optical-size axes), downloaded at build time and served
-	// from this site, preloaded, with a metric-matched fallback so text doesn't jump when it loads.
+	// Inter 4 (weight + optical-size axes) from the installed Fontsource package, so builds need no
+	// network. Served from this site, preloaded, with a metric-matched fallback so text doesn't jump.
 	fonts: [
 		{
-			provider: fontProviders.fontsource(),
+			provider: fontProviders.npm({ remote: false }),
+			options: { package: "@fontsource-variable/inter", file: "standard.css" },
 			name: "Inter",
 			cssVariable: "--font-inter",
-			weights: ["100 900"],
 			styles: ["normal"],
 			subsets: ["latin"],
 			fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
