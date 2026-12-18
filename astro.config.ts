@@ -11,8 +11,10 @@ export default defineConfig({
 	site: "https://benjavicente.dev",
 	trailingSlash: "always",
 	build: { format: "directory" },
-	// Post links opt in with `data-astro-prefetch`, so only hovered posts are fetched.
-	prefetch: { defaultStrategy: "hover" },
+	// Every internal link is fetched on hover. With `clientPrerender`, Chromium also prerenders it,
+	// so the click shows an already-rendered page.
+	prefetch: { prefetchAll: true, defaultStrategy: "hover" },
+	experimental: { clientPrerender: true },
 	integrations: [mdx(), solid()],
 	markdown: {
 		// Sätteri: Astro's Rust Markdown/MDX pipeline (pulldown-cmark + Oxc).

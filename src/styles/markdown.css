@@ -124,3 +124,10 @@ body:has(.with-progress) #progress {
 	filter: blur(0.095rem);
 	opacity: 0.7;
 }
+
+/* Code blocks are most of the DOM (one span per token). Skip rendering off-screen ones until
+   they are scrolled near; the size hint keeps the scrollbar from jumping. */
+.prose pre {
+	content-visibility: auto;
+	contain-intrinsic-size: auto 20rem;
+}

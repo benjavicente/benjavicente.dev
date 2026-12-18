@@ -53,3 +53,27 @@
 		margin: 0 auto;
 	}
 }
+
+/* Cross-document view transitions: keep the old page on screen until the next one is ready,
+   then crossfade. Browsers without support navigate normally. */
+@view-transition {
+    navigation: auto;
+}
+
+/* The header and progress bar are the same on every blog page, so they stay put. */
+nav {
+    view-transition-name: site-nav;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 150ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    ::view-transition-group(*),
+    ::view-transition-old(*),
+    ::view-transition-new(*) {
+        animation: none;
+    }
+}
