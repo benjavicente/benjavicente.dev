@@ -8,7 +8,6 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      deployments: write
     concurrency:
       group: ${{ github.workflow }}-${{ github.ref }}
       cancel-in-progress: true
@@ -23,26 +22,17 @@ jobs:
           runtime: node@22
           cache: true
 
-      - name: NextJS build cache
-        # https://nextjs.org/docs/pages/building-your-application/deploying/ci-build-caching
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        with:
-          path: |
-            ${{ github.workspace }}/.next/cache
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('./pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-nextjs-
-
       - name: Generate static site
         run: pnpm run build
 
-      - name: Publish to Cloudflare Pages
-        uses: cloudflare/wrangler-action@ebbaa1584979971c8614a24965b4405ff95890e0 # v4.0.0
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          # Wrangler is a devDependency, so this uses `pnpm exec` and does not `pnpm add` it again.
-          packageManager: pnpm
-          # Branch and commit hash are required for wrangler-action to open a GitHub Deployment.
-          command: pages deploy out --project-name=${{ secrets.CLOUDFLARE_PAGES_PROJECT_NAME }} --branch=${{ github.ref_name }} --commit-hash=${{ github.sha }} --commit-dirty=false
-          gitHubToken: ${{ secrets.GITHUB_TOKEN }}
+      # `main` deploys to production; other branches get a Workers Preview named after the branch.
+      - name: Deploy to Cloudflare Workers
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ "${{ github.ref_name }}" = "main" ]; then
+            pnpm exec cf deploy dist --message "${{ github.sha }}"
+          else
+            pnpm exec cf previews deploy dist
+          fi

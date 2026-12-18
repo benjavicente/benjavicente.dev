@@ -4,8 +4,8 @@
 	"printWidth": 140,
 	"sortPackageJson": false,
 	"sortTailwindcss": {
-		"stylesheet": "./src/app/css/global.css",
-		"functions": ["clsx"]
+		"stylesheet": "./src/styles/global.css",
+		"functions": []
 	},
-	"ignorePatterns": ["**/*.md", "public/blog/**", ".next/**", "out/**"]
+	"ignorePatterns": ["**/*.md", "**/*.mdx", "dist/**", ".astro/**"]
 }
